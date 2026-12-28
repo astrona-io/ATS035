@@ -26,8 +26,6 @@ The diagram shows that the policy runs inside the API server, before the pod is 
 
 The rule must look at three lists, `containers`, `initContainers` and `ephemeralContainers`, because each one runs code. A variable collects all image strings, so the validation is written once. Select the playground cluster first:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-02" || exit 1

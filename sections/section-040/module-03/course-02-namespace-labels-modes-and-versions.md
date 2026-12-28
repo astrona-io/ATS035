@@ -37,8 +37,6 @@ For a Deployment, Job or StatefulSet, `audit` and `warn` also check the pod temp
 
 ## Label a namespace
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster:
 
 ```sh

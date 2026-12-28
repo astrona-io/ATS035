@@ -99,8 +99,6 @@ A constraint of the kind `K8sAllowedRepos` then lists the `repos` and the kinds 
 
 You can see the failure behaviour in the playground with a webhook configuration that points at a Service which does not exist. It applies only to pods in one labelled namespace, so no other workload is affected. Select the playground cluster:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-01)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-01" || exit 1

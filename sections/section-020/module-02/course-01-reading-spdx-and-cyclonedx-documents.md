@@ -49,8 +49,6 @@ A catalog tool such as Syft finds packages with catalogers. A cataloger is a par
 
 You can do the same job by hand for the Alpine packages. First select the playground cluster and check the context:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-020-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-020-02" || exit 1

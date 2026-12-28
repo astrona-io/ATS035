@@ -45,8 +45,6 @@ All four must refer to the same digest. A report about the tag `1.0` says nothin
 
 You cannot protect what you cannot list. The first inventory is the set of images that the cluster runs now.
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster and check the context:
 
 ```sh

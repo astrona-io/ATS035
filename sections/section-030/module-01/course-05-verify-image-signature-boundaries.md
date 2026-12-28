@@ -4,8 +4,6 @@ An image digest identifies content but does not identify who approved it. Cosign
 
 The commands in this part need a Linux virtual machine (VM), not the Kubernetes playground. The lab VM on the next page has Cosign, a container registry that Docker runs on the loopback address `127.0.0.1:5000`, and two disposable key pairs. The exercise uses a local key pair as the trust anchor, not keyless identity or a public transparency log.
 
-<!-- astrona:playground:renew -->
-
 Read the immutable image reference and sign it:
 
 ```sh

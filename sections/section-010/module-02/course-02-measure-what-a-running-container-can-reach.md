@@ -20,8 +20,6 @@ Three more things come from the container runtime and not from the image:
 
 The `shuttle` pod sets none of these fields, so it shows the defaults.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-010-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-010-02" || exit 1

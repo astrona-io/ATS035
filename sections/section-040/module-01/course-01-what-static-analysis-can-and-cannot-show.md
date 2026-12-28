@@ -33,8 +33,6 @@ A source file is not always what the cluster receives. Kustomize overlays, Helm 
 
 The following commands show the difference between what you wrote and what the API server stores. Select the playground cluster:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-040-01)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-040-01" || exit 1

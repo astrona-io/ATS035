@@ -4,8 +4,6 @@ A multi-stage Dockerfile separates tools needed to compile an application from f
 
 The commands in this part need a Linux virtual machine (VM) with Docker, not the Kubernetes playground. The lab VM on the next page has Docker, a small C HTTP server in `/srv/build/server.c` and the `gcc:15.2.0` compiler image in its local image cache. The source stays fixed; the work is to build a better image from it.
 
-<!-- astrona:playground:renew -->
-
 Inspect the starting files:
 
 ```sh

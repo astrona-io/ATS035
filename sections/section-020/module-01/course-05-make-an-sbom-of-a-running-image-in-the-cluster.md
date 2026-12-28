@@ -10,8 +10,6 @@ A software bill of materials (SBOM) is a list of the packages and versions insid
 
 A Job is a controller object that runs a pod until it finishes successfully. The Syft image cannot read the files of another image on its own, so the Job uses two containers that share one volume. An init container runs first and must finish before the main container starts. Here the init container uses the same image as the `probe` pod and copies the folders of that image into an `emptyDir` volume. An `emptyDir` volume is an empty folder that the kubelet creates for the pod and deletes with it. The main container then runs Syft on that folder with `scan dir:/scan`.
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster:
 
 ```sh

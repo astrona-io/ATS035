@@ -10,8 +10,6 @@ A multi-stage build keeps the compiler out of the final image, but many other Do
 
 Read the Dockerfile below before you run anything. It builds a small Python service, and it has five problems that you can find by reading it.
 
-<!-- astrona:playground:renew -->
-
 Save this as `Dockerfile.weak`:
 
 ```dockerfile

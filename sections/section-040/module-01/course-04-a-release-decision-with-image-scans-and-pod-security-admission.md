@@ -29,8 +29,6 @@ The diagram shows that the decision uses both evidence types and that the namesp
 
 These commands run on your machine. Scan the image by name, then scan a folder that holds the manifest:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 trivy image --severity HIGH,CRITICAL docker.io/library/busybox:1.37.0
 trivy config .

@@ -29,8 +29,6 @@ The diagram shows that three of the four paths end in admission, and only a bind
 
 Select the playground cluster first:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-03" || exit 1

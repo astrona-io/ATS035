@@ -30,8 +30,6 @@ The choice of the final base image decides how much else ships with the program.
 
 The program is a small Go web server. A Go program can compile into one static binary, which fits distroless `static` and `scratch` images. Create a new empty folder and save this as `main.go`:
 
-<!-- astrona:playground:renew -->
-
 ```go
 package main
 

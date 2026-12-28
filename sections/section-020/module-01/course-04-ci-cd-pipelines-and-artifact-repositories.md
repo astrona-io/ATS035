@@ -42,8 +42,6 @@ A registry stores images and the evidence that belongs to them. The settings tha
 
 A kubelet pulls from a private registry with credentials that you store in a Secret of type `kubernetes.io/dockerconfigjson`. A pod lists the Secret in `imagePullSecrets`, or the pod's ServiceAccount lists it and every pod that uses the ServiceAccount inherits it. The exercise uses fake values and a made-up registry name, so no real registry is contacted.
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster and check the context:
 
 ```sh

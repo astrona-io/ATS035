@@ -25,8 +25,6 @@ The diagram shows that the pod reaches the Secret through its ServiceAccount, an
 
 Select the playground and create a namespace for the exercise. The registry `registry.example.com` does not exist, and the playground never pulls from it, so the values are examples:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-03" || exit 1

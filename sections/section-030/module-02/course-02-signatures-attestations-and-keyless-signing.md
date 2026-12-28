@@ -56,8 +56,6 @@ The command checks the certificate chain, checks that the identity and the issue
 
 The cluster does not hold cosign signatures, but you can practise the first step of every verification: reading the exact content that a pod runs. Select the playground and read the digest that the container runtime reported for the `shuttle` pod:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-02" || exit 1

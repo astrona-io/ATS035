@@ -52,8 +52,6 @@ The **ValidatingAdmissionPolicyBinding** turns the policy on. It names the polic
 
 Before you write a policy, find out what the cluster already has.
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster and check the context:
 
 ```sh

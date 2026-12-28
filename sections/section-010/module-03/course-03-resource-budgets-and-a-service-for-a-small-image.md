@@ -12,8 +12,6 @@ A container has two kinds of resource settings in its `resources` field. A reque
 
 The two resources behave differently at their limits. A container that reaches its CPU limit is slowed down, because the kernel gives it less CPU time. A container that reaches its memory limit cannot get more memory, so the kernel stops a process in it, and the pod status shows the reason `OOMKilled` (out of memory). A memory limit therefore protects the other pods on the node, and a CPU request makes sure that the container gets its share. Many teams set a memory limit and leave out the CPU limit, so that a container can use idle CPU time.
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster:
 
 ```sh

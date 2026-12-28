@@ -2,8 +2,6 @@
 
 A saved vulnerability report can be accurate for the wrong image or an old database. The commands in this part need a Linux virtual machine (VM) with Docker and Trivy, not the Kubernetes playground. The lab VM on the next page downloads a Trivy database when it starts, then keeps that snapshot fixed while you and the grader scan the same cached image. A fixed snapshot makes the comparison reproducible within the lab; it is not permission to keep using an outdated database in a release pipeline.
 
-<!-- astrona:playground:renew -->
-
 Inspect the image identity and the database timestamp on the lab VM:
 
 ```sh
@@ -22,11 +20,27 @@ sudo trivy image --cache-dir /var/cache/trivy-training --skip-db-update --offlin
 Save this as `decision.py` and run it with `sudo python3 decision.py`:
 
 ```python
-import json,pathlib
-report=json.loads(pathlib.Path('/srv/scan/report.json').read_text())
-db=json.loads(pathlib.Path('/var/cache/trivy-training/db/metadata.json').read_text())
-count=sum(v['Severity'] in ('HIGH','CRITICAL') for r in report.get('Results',[]) for v in r.get('Vulnerabilities',[]))
-pathlib.Path('/srv/scan/decision.json').write_text(json.dumps({'image_id':report['Metadata']['ImageID'],'database_updated_at':db['UpdatedAt'],'high_critical':count,'decision':'block' if count else 'allow'},indent=2)+'\n')
+import json, pathlib
+
+report = json.loads(pathlib.Path("/srv/scan/report.json").read_text())
+db = json.loads(pathlib.Path("/var/cache/trivy-training/db/metadata.json").read_text())
+count = sum(
+    v["Severity"] in ("HIGH", "CRITICAL")
+    for r in report.get("Results", [])
+    for v in r.get("Vulnerabilities", [])
+)
+pathlib.Path("/srv/scan/decision.json").write_text(
+    json.dumps(
+        {
+            "image_id": report["Metadata"]["ImageID"],
+            "database_updated_at": db["UpdatedAt"],
+            "high_critical": count,
+            "decision": "block" if count else "allow",
+        },
+        indent=2,
+    )
+    + "\n"
+)
 ```
 
 The image ID ties the findings to image content. The database timestamp identifies the knowledge used for the decision. The count covers all targets and includes vulnerabilities without a fix. This exercise's release rule blocks any HIGH or CRITICAL finding; a production policy may add documented exceptions and deadlines, which are outside this task.

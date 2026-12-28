@@ -4,8 +4,6 @@ A correctly shaped pull Secret does not prove that a kubelet used it. Test a fre
 
 The registry account is disposable and the network is private to this environment. Its HTTP endpoint keeps certificate provisioning out of this exercise. Real deployments should use trusted TLS; image pull credentials alone do not encrypt a connection.
 
-<!-- astrona:playground:renew -->
-
 In the lab's kind cluster, inspect the supplied endpoint and image:
 
 ```sh

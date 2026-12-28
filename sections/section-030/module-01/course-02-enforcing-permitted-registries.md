@@ -16,8 +16,6 @@ A pod has up to three lists of containers: `containers`, `initContainers` and `e
 
 The policy below collects all image strings in a variable and requires every one to start with an allowed prefix. It applies to namespaces that carry the label `training.astrona.io/demo-registry: enabled`. Select the playground cluster first:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-01)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-01" || exit 1

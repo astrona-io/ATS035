@@ -20,8 +20,6 @@ The diagram shows the order: the findings and the gate decision come from files,
 
 Static analysis means that you read the settings of an object without running it. The document below describes a pod that a team wants to release. It is JSON, so `jq`, a command-line JSON processor, can read it directly.
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster:
 
 ```sh
