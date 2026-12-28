@@ -24,8 +24,6 @@ The diagram shows the order of the filters. A finding blocks the release only if
 
 ## The gate on your machine
 
-<!-- astrona:playground:renew -->
-
 This command scans an image and fails only for HIGH or CRITICAL findings that have a fix:
 
 ```sh
@@ -51,18 +49,30 @@ import json
 import subprocess
 
 output = subprocess.run(
-    ['kubectl', '-n', 'starfleet', 'get', 'configmap', 'scan-results', '-o', 'jsonpath={.data.results\\.json}'],
-    check=True, text=True, capture_output=True, timeout=30,
+    [
+        "kubectl",
+        "-n",
+        "starfleet",
+        "get",
+        "configmap",
+        "scan-results",
+        "-o",
+        "jsonpath={.data.results\\.json}",
+    ],
+    check=True,
+    text=True,
+    capture_output=True,
+    timeout=30,
 ).stdout
 report = json.loads(output)
-for target in report['Results']:
-    for finding in target['Vulnerabilities']:
-        if finding['Severity'] not in ('HIGH', 'CRITICAL'):
+for target in report["Results"]:
+    for finding in target["Vulnerabilities"]:
+        if finding["Severity"] not in ("HIGH", "CRITICAL"):
             continue
-        if not finding['FixedVersion']:
-            print('unfixed ', finding['VulnerabilityID'])
+        if not finding["FixedVersion"]:
+            print("unfixed ", finding["VulnerabilityID"])
         else:
-            print('blocking', finding['VulnerabilityID'])
+            print("blocking", finding["VulnerabilityID"])
 ```
 
 Run it:

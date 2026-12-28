@@ -6,8 +6,6 @@ exam_objectives:
 
 Use a host shell with the private kubeconfig for this module's playground kind cluster. A kubeconfig identifies the cluster and credentials used by kubectl, the Kubernetes command-line tool.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-040-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-040-02" || exit 1
@@ -38,33 +36,52 @@ import os
 import subprocess
 import sys
 
-CONTEXT = os.environ.get('ASTRONA_KUBE_CONTEXT') or 'kind-astro-ats-035-playground-040-02'
+CONTEXT = (
+    os.environ.get("ASTRONA_KUBE_CONTEXT") or "kind-astro-ats-035-playground-040-02"
+)
 
 
 def run(*args):
-    result = subprocess.run(args, check=True, text=True, capture_output=True, timeout=30)
+    result = subprocess.run(
+        args, check=True, text=True, capture_output=True, timeout=30
+    )
     return result.stdout.strip()
 
 
-if run('kubectl', 'config', 'current-context') != CONTEXT:
-    sys.exit('Refusing to operate on another Kubernetes context')
-CONFIG = {name: json.loads(run('kubectl', '-n', 'starfleet', 'get', 'configmap', name, '-o', 'json'))['data'] for name in ('scan-results', 'scan-exceptions')}
-results = json.loads(CONFIG['scan-results']['results.json'])
-ignored = {line.strip() for line in CONFIG['scan-exceptions']['trivyignore.txt'].splitlines() if line.strip() and not line.startswith('#')}
+if run("kubectl", "config", "current-context") != CONTEXT:
+    sys.exit("Refusing to operate on another Kubernetes context")
+CONFIG = {
+    name: json.loads(
+        run("kubectl", "-n", "starfleet", "get", "configmap", name, "-o", "json")
+    )["data"]
+    for name in ("scan-results", "scan-exceptions")
+}
+results = json.loads(CONFIG["scan-results"]["results.json"])
+ignored = {
+    line.strip()
+    for line in CONFIG["scan-exceptions"]["trivyignore.txt"].splitlines()
+    if line.strip() and not line.startswith("#")
+}
 blocking, waived, unfixed = [], [], []
-for target in results['Results']:
-    for finding in target.get('Vulnerabilities', []):
-        if finding['Severity'] not in ('HIGH', 'CRITICAL'):
+for target in results["Results"]:
+    for finding in target.get("Vulnerabilities", []):
+        if finding["Severity"] not in ("HIGH", "CRITICAL"):
             continue
-        identifier = finding['VulnerabilityID']
-        if not finding.get('FixedVersion'):
+        identifier = finding["VulnerabilityID"]
+        if not finding.get("FixedVersion"):
             unfixed.append(identifier)
         elif identifier in ignored:
             waived.append(identifier)
         else:
             blocking.append(identifier)
-GATE = {'decision': 'fail' if blocking else 'pass', 'blocking': ','.join(sorted(blocking)), 'waived': ','.join(sorted(waived)),
-        'unfixed': ','.join(sorted(unfixed)), 'severity': 'HIGH,CRITICAL', 'ignoreUnfixed': 'true'}
+GATE = {
+    "decision": "fail" if blocking else "pass",
+    "blocking": ",".join(sorted(blocking)),
+    "waived": ",".join(sorted(waived)),
+    "unfixed": ",".join(sorted(unfixed)),
+    "severity": "HIGH,CRITICAL",
+    "ignoreUnfixed": "true",
+}
 print(json.dumps(GATE, indent=2))
 ```
 

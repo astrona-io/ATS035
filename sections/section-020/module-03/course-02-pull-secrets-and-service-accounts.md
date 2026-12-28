@@ -34,8 +34,6 @@ The diagram shows the path of the credential. The secret is named in the service
 
 Kubernetes can build the secret object for you from a host, a user and a password. The option `--dry-run=client` prints the object without creating it. The host, user and password below are examples:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-020-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-020-03" || exit 1

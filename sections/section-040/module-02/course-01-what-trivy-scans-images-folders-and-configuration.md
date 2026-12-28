@@ -39,8 +39,6 @@ These three kinds answer different questions. A clean vulnerability scan says no
 
 ## Read a report in the playground
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster and check the context, so that no command can reach another cluster:
 
 ```sh

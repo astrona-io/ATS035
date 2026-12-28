@@ -34,8 +34,6 @@ The update tool never changes the cluster directly. The change reaches the clust
 
 You read the digest that the node resolved for the `probe` image and start a second Deployment that uses it.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-010-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-010-03" || exit 1

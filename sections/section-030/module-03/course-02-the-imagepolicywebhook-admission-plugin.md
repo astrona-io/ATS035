@@ -70,8 +70,6 @@ To test the plugin, send a server-side dry run of a new pod, for example `kubect
 
 The playground does not enable the plugin, and you should not change the control plane of the playground. You can read the settings that decide whether it is on. The playground runs the control plane in a `kind` node container, so you read the static pod manifest with the container engine:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-03" || exit 1

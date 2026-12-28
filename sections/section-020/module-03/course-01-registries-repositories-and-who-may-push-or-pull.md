@@ -37,8 +37,6 @@ The diagram shows four identities with four different rights on one repository. 
 
 The pod specification holds the reference that someone wrote. The pod status holds what the runtime resolved. Both matter for registry controls: a mutable tag in the specification means the registry decides the content, and the status shows what it decided.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-020-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-020-03" || exit 1

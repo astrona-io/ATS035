@@ -22,8 +22,6 @@ The pod-level `securityContext` applies to every container, and a container-leve
 
 ## A failing pod and a passing pod
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster:
 
 ```sh

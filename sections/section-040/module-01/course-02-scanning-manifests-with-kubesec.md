@@ -20,8 +20,6 @@ Each entry has an `id`, a `selector`, a `reason` and `points`. The top-level `sc
 
 The command runs on your machine. Install Kubesec first, or run it from its container image. Save this as `deployment-weak-probe.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: apps/v1
 kind: Deployment

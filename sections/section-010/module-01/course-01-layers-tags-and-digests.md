@@ -40,8 +40,6 @@ When both are written (`busybox:1.37.0@sha256:<digest>`), the runtime uses the d
 
 The playground has a `probe` Deployment and two client pods. In the next steps you read which image reference each pod asked for and which digest the node actually ran.
 
-<!-- astrona:playground:renew -->
-
 First select the playground cluster and check the context, so that no command can reach another cluster:
 
 ```sh

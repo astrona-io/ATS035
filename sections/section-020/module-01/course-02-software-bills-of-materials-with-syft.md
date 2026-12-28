@@ -21,8 +21,6 @@ Syft is a command-line tool that creates SBOMs. It reads a container image, a di
 
 Run Syft on the image that the `probe` pods use. The `-o` option can repeat, and each use has the form `format=file`. Install Syft on your machine first.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 syft scan docker.io/library/python:3.13-alpine \
   -o spdx-json=python.spdx.json \

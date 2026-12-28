@@ -10,8 +10,6 @@ KubeLinter is a static analysis tool from StackRox that checks Kubernetes YAML f
 
 A KubeLinter **check** has a name such as `privileged-container`, `run-as-non-root`, `no-read-only-root-fs`, `privilege-escalation-container`, `latest-tag`, `unset-cpu-requirements` or `unset-memory-requirements`. A **finding** is one failed check on one object. The command exits with a non-zero code when it reports findings, which makes it usable as a pipeline gate. List the checks of your version:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kube-linter checks list
 ```

@@ -15,8 +15,6 @@ Trivy reads an ignore file named `.trivyignore` in the current folder, or the fi
 CVE-2025-00000 exp:2026-12-31
 ```
 
-<!-- astrona:playground:renew -->
-
 The YAML format, usually named `.trivyignore.yaml`, adds a reason and a limit to one path. Save this as `.trivyignore.yaml`:
 
 ```yaml

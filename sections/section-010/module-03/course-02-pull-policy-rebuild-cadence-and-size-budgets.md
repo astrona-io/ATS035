@@ -39,8 +39,6 @@ Registries need rules as well. A retention rule deletes images that are older th
 
 You check which images the worker node holds and then start a pod that may not pull.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-010-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-010-03" || exit 1

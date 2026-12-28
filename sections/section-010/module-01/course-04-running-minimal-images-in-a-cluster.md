@@ -12,8 +12,6 @@ Two fields of the container `securityContext` pair well with a minimal image. `r
 
 Select the playground cluster first:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-010-01)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-010-01" || exit 1

@@ -34,8 +34,6 @@ A VEX statement lowers the noise in a report, but it is a claim made by a person
 
 An SBOM for `python:3.13-alpine` is ambiguous, because the tag moves. An SBOM for `python@sha256:<digest>` names exactly one image. The `subject` of the document must therefore be the digest. In the cluster, the digest of what runs is in the `imageID` field of the pod status.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-020-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-020-02" || exit 1

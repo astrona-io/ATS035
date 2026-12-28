@@ -34,8 +34,6 @@ A Go program built with `CGO_ENABLED=0` is a static binary. It needs no C librar
 
 The playground has one Alpine based image (`python:3.13-alpine`, used by the `probe` pods) and one BusyBox image (`busybox:1.37.0`, used by the `shuttle` pod). You read the contents of both.
 
-<!-- astrona:playground:renew -->
-
 First select the playground cluster and check the context, so that no command can reach another cluster:
 
 ```sh

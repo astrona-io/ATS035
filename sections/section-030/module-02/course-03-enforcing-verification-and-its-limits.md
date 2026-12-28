@@ -65,8 +65,6 @@ The binding decides where the rules apply. A `namespaceSelector` with `matchLabe
 
 You can measure one of these gaps in the playground. List every pod in the cluster whose container image reference has no digest. These pods ran without the rule you wrote earlier:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-035-playground-030-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-035-playground-030-02" || exit 1

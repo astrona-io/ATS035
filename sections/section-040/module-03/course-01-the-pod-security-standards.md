@@ -26,8 +26,6 @@ PSA checks the pod specification only: the fields under `spec` of the pod, inclu
 
 ## Try the levels in the playground
 
-<!-- astrona:playground:renew -->
-
 Select the playground cluster:
 
 ```sh
